@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenEats | Cockpit de Produtos</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Módulo Administrativo</p>
+        <h1>GreenEats • Gestão de Produtos</h1>
+        <p>Visão 360º das ofertas da semana, métricas de estoque e cadastro rápido.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="reload" class="primary">Sincronizar com Airtable</button>
+        <a class="link-docs" href="https://airtable.com/" target="_blank" rel="noreferrer">Abrir Airtable</a>
+      </div>
+    </header>
+
+    <section id="status" class="notice"></section>
+
+    <section class="dashboard">
+      <div class="card kpis">
+        <div class="kpi">
+          <p>Total de Produtos</p>
+          <strong id="metric-total">0</strong>
+        </div>
+        <div class="kpi">
+          <p>Unidades em Estoque</p>
+          <strong id="metric-estoque">0</strong>
+        </div>
+        <div class="kpi">
+          <p>Valor em Estoque</p>
+          <strong id="metric-valor">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <form id="produto-form" class="card form-card">
+        <div class="card-header">
+          <h2>Cadastrar novo produto</h2>
+          <span>Validação automática antes de salvar</span>
+        </div>
+        <div class="form-grid">
+          <label>
+            Título
+            <input name="titulo" type="text" placeholder="Ex: Maçã Fuji" required minlength="5" />
+          </label>
+          <label>
+            Categoria
+            <select name="categoria" required>
+              <option value="Fruta">Fruta</option>
+              <option value="Legume">Legume</option>
+              <option value="Verdura">Verdura</option>
+            </select>
+          </label>
+          <label>
+            Produtor
+            <input name="produtor" type="text" placeholder="Sítio Boa Vista" required minlength="3" />
+          </label>
+          <label>
+            Unidade de medida
+            <input name="unidade_medida" type="text" placeholder="kg, maço..." required />
+          </label>
+          <label>
+            Preço (R$)
+            <input name="preco" type="number" min="0.01" step="0.01" required />
+          </label>
+          <label>
+            Estoque
+            <input name="estoque" type="number" min="0" step="1" required />
+          </label>
+          <label class="full">
+            Descrição
+            <textarea name="descricao" rows="2" placeholder="Resumo para os consumidores" required minlength="10"></textarea>
+          </label>
+        </div>
+        <button type="submit" class="primary">Salvar no Airtable</button>
+      </form>
+
+      <div class="card activity-card">
+        <div class="card-header">
+          <h2>Logs da API</h2>
+          <span>Últimas interações</span>
+        </div>
+        <ul id="log-list"></ul>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card table-card">
+        <div class="card-header">
+          <h2>Listagem de Produtos</h2>
+          <span>Clique para ver detalhes completos</span>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Estoque</th>
+                <th>Produtor</th>
+              </tr>
+            </thead>
+            <tbody id="produtos-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card detalhes-card">
+        <div class="card-header">
+          <h2>Detalhes do Produto</h2>
+          <span>Dados completos sincronizados</span>
+        </div>
+        <div id="detalhes-conteudo">
+          <p>Selecione um produto na tabela para visualizar os dados.</p>
+        </div>
+      </div>
+    </section>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
